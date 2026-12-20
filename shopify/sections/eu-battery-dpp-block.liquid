@@ -1,0 +1,109 @@
+{% comment %}
+  MIT Zero-Cookie EU Battery DPP (VO (EU) 2023/1542) & §14 BFSG Shopify OS 2.0 Section
+  Domain: your-eu-store.example · Zero cookies · Zero external JS · WCAG 2.2 AA contrast >= 7.2:1
+{% endcomment %}
+{%- assign sr_dpp_url = product.metafields.siteready.dpp_url | default: section.settings.default_dpp_url | default: 'https://dpp.your-eu-store.example/01/04006381333931' -%}
+{%- assign sr_bfsg_url = section.settings.bfsg_statement_url | default: 'https://your-eu-store.example/pages/barrierefreiheitserklaerung' -%}
+{%- assign sr_heading = section.settings.heading_de | default: 'EU-Batteriepass & Barrierefreiheit (VO (EU) 2023/1542)' -%}
+
+<style>
+  .sr-eu-dpp-card { background-color: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px 18px; margin: 16px 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5; }
+  .sr-eu-dpp-title { margin: 0 0 8px 0; font-size: 1rem; font-weight: 700; color: #0f172a; }
+  .sr-eu-dpp-desc { margin: 0 0 12px 0; font-size: 0.875rem; color: #1e293b; }
+  .sr-eu-dpp-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .sr-eu-dpp-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 6px; background-color: #065f46; color: #ffffff !important; font-size: 0.875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .sr-eu-dpp-bfsg-link { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 12px; border-radius: 6px; border: 1px solid #334155; background-color: #f8fafc; color: #0f172a !important; font-size: 0.875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .sr-eu-dpp-btn:focus-visible, .sr-eu-dpp-bfsg-link:focus-visible, .sr-eu-dpp-meta a:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+  .sr-eu-dpp-meta { margin: 12px 0 0 0; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 0.75rem; color: #334155; }
+  .sr-eu-dpp-meta a { color: #0f172a; text-decoration: underline; text-underline-offset: 2px; }
+</style>
+
+<div class="sr-eu-dpp-card" role="region" aria-labelledby="sr-eu-dpp-heading-{{ section.id | default: 'main' }}">
+  <h2 id="sr-eu-dpp-heading-{{ section.id | default: 'main' }}" class="sr-eu-dpp-title">
+    {{ sr_heading | escape }}
+  </h2>
+  <p class="sr-eu-dpp-desc">
+    Technische Produktdaten gemäß Verordnung (EU) 2023/1542 (Anhang VI &amp; XIII) für <strong>{{ product.title | default: 'LMT 720Wh / BESS 2.5kWh Battery Pack' | escape }}</strong> (Your EU Battery Brand).
+  </p>
+  <div class="sr-eu-dpp-actions">
+    <a class="sr-eu-dpp-btn" href="{{ sr_dpp_url | escape }}" rel="noopener">
+      Digitalen EU-Batteriepass öffnen (/01/04006381333931)
+    </a>
+    <a class="sr-eu-dpp-bfsg-link" href="{{ sr_bfsg_url | escape }}">
+      Barrierefreiheitserklärung (§14 BFSG)
+    </a>
+  </div>
+  <p class="sr-eu-dpp-meta">
+    Technischer DPP- &amp; WCAG-2.2-AA-Preflight kompiliert mit
+    <a href="https://siteready.agiscorecard.com/eu-battery?ref=storefront_badge&amp;src=your-eu-store.example" rel="noopener">SiteReady AI Technical Compliance Preflight</a>
+    (automatisierte technische Prüfung; gesetzliche Wirtschaftsakteur-Pflicht verbleibt beim Händler).
+  </p>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "LMT 720Wh / BESS 2.5kWh Battery Pack",
+  "brand": {
+    "@type": "Brand",
+    "name": "Your EU Battery Brand"
+  },
+  "gtin14": "04006381333931",
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "EU_Battery_DPP_URI",
+      "propertyID": "https://eur-lex.europa.eu/eli/reg/2023/1542/oj",
+      "value": "https://dpp.your-eu-store.example/01/04006381333931"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "BFSG_Sec14_Barrierefreiheitserklaerung",
+      "value": "https://your-eu-store.example/pages/barrierefreiheitserklaerung"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Battery_Cell_Chemistry",
+      "value": "LiFePO4"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Rated_Energy_Capacity_kWh",
+      "unitCode": "KWH",
+      "value": 2.56
+    }
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "EU Battery DPP & BFSG",
+  "tag": "section",
+  "class": "sr-eu-dpp-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_de",
+      "label": "Compliance Heading (DE/EN)",
+      "default": "EU-Batteriepass & Barrierefreiheit (VO (EU) 2023/1542)"
+    },
+    {
+      "type": "url",
+      "id": "default_dpp_url",
+      "label": "EU Battery Digital Product Passport URL"
+    },
+    {
+      "type": "url",
+      "id": "bfsg_statement_url",
+      "label": "§14 BFSG Barrierefreiheitserklärung URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "EU Battery DPP & BFSG Compliance Block"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,27 @@
+{
+  "name": "shopify-woocommerce-eu-battery-dpp",
+  "version": "1.0.0",
+  "description": "Zero-cookie Shopify OS 2.0 Liquid block & <8KB WooCommerce plugin for EU Battery Passport (Regulation (EU) 2023/1542) + German §14 BFSG, with ZH/DE/EN engineering guide.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "generate:templates": "node dist/generate-templates.js"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

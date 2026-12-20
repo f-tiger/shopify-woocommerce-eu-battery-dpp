@@ -1,0 +1,48 @@
+# Shopify & WooCommerce EU Battery Passport (2023/1542) + German § 14 BFSG Kit
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![CI](https://github.com/f-tiger/shopify-woocommerce-eu-battery-dpp/actions/workflows/ci.yml/badge.svg)](https://github.com/f-tiger/shopify-woocommerce-eu-battery-dpp/actions/workflows/ci.yml)
+
+**Languages / 语言 / Sprachen:** [English Guide](./guides/en/README.md) · [Deutsch (Praxisleitfaden)](./guides/de/README.md) · [中文跨境出海工程指南](./guides/zh/README.md)
+
+The first **MIT-licensed, zero-cookie, zero-OAuth** storefront kit for **SMB & Mid-Market EU D2C brands and OEMs** selling **LMT E-bikes**, **>2 kWh balcony/home energy storage (Balkonkraftwerk / ESS)**, and **portable power stations** on **Shopify** or **WooCommerce** ahead of the **2027-02-18 EU Battery Regulation (EU) 2023/1542 Article 77** deadline.
+
+## What Is Inside
+
+| Component | Path | Guarantees |
+| --- | --- | --- |
+| **Shopify Online Store 2.0 Section** | [`shopify/sections/eu-battery-dpp-block.liquid`](./shopify/sections/eu-battery-dpp-block.liquid) | Zero Shopify App OAuth, zero cookies, zero external blocking JS, WCAG 2.2 AA `>=7.2:1` contrast, `44px` touch targets, `product.metafields.siteready.dpp_url` support, Schema.org `Product` JSON-LD, German § 14 BFSG link |
+| **WooCommerce / WordPress Drop-in Plugin (`< 8 KB` ZIP)** | [`woocommerce/siteready-eu-compliance/`](./woocommerce/siteready-eu-compliance/siteready-eu-compliance.php) | Strict WordPress escaping (`ABSPATH`, `esc_url`, `esc_html`, `esc_attr`, `wp_json_encode`), per-SKU `_siteready_dpp_url` post meta override, zero cookies, zero external JS |
+| **Standalone Pure-TS Compilers** | [`compiler/`](./compiler/) | Pure TypeScript + `fflate` (`0` private dependencies, `0` native bindings) |
+| **Trilingual Compliance Engineering Guides** | [`guides/zh/`](./guides/zh/README.md) · [`guides/de/`](./guides/de/README.md) · [`guides/en/`](./guides/en/README.md) | 4 fatal production traps: LMT zero-2kWh exemption, RGB 4-color black QR smudging vs CMYK K100, `/01/*` cookie leaks under TDDDG § 25, and native BFSG DOM fixes vs risky JS overlays |
+
+## 60-Second Install
+
+### Shopify (Online Store 2.0)
+1. Copy [`shopify/sections/eu-battery-dpp-block.liquid`](./shopify/sections/eu-battery-dpp-block.liquid) into your theme's `sections/` folder.
+2. Add the **EU Battery DPP & BFSG Compliance Block** section in Shopify Theme Editor on your product template.
+3. Optional per-SKU URL: define a Product Metafield `siteready.dpp_url` pointing to your isolated zero-cookie `/01/{gtin14}/21/{serial}` Battery Passport endpoint (never a tracked Shopify `/pages/...` route!).
+
+### WooCommerce / WordPress
+1. Zip [`woocommerce/siteready-eu-compliance/`](./woocommerce/siteready-eu-compliance/) (or run `pnpm build && pnpm generate:templates`) and upload in **WordPress Admin → Plugins → Add New → Upload Plugin**.
+2. Optional per-SKU URL: set custom field `_siteready_dpp_url` on each battery product.
+
+## Verify Your Passport Route & GTIN-14 Locally (MIT CLI)
+
+Pair this storefront block with the open-source [`@siteready/eu-battery-dpp`](https://github.com/f-tiger/siteready-ai) CLI:
+
+```bash
+# Validate GTIN-14 Modulo-10 & LMT / >2kWh Art. 77 applicability
+npx @siteready/eu-battery-dpp check-gtin 4006381333931 --serial BAT2027DE01 --category LMT_EBIKE
+
+# Scan your live /01/* passport route for illegal Set-Cookie / GA4 / Shopify pixels (TDDDG § 25)
+npx @siteready/eu-battery-dpp scan-cookies https://dpp.your-store.example/01/04006381333931/21/BAT2027DE01
+```
+
+## Need the Zero-Cookie `/01/*` EU Backend & CMYK K100 Print Vectors?
+
+A storefront block only renders the front-end compliance links. Your QR codes and product links still require an isolated, zero-cookie **EU (`weur`) GS1 Digital Link** backend and **CMYK K100 (`0 0 0 1 setcmykcolor`)** print-ready EPS/PDF files so corrugated cartons do not fail customs scanners:
+
+- **Pre-Shipment CMYK K100 Lock (`$79`, 100% credited toward annual `$420`/`$1,420`)**: Lock GTIN-14 routing before factory carton printing, keep pending lab carbon footprint/recycled shares honestly `null` + `missing_reason`, and export a standalone Cloudflare Worker `.zip` Escape Hatch anytime -> [SiteReady AI EU Battery DPP](https://siteready.agiscorecard.com/eu-battery?utm_source=github_oss&utm_medium=oss&utm_campaign=shopify_woo_dpp_kit)
+
+> **Disclaimer**: Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice. SiteReady AI operates strictly as a technical compliance compiler and edge mirror, NOT as the statutory 10-year EU Economic Operator under Regulation (EU) 2023/1542.
