@@ -19,9 +19,10 @@ Technischer Leitfaden für europäische E-Bike-, Balkonkraftwerk-/Heimspeicher- 
 - **Saubere Trennung**:
   1. Im Shop nur den **cookie-freien Frontend-Block** aus diesem Repository einbinden ([Shopify Liquid](../../shopify/sections/eu-battery-dpp-block.liquid) / [WooCommerce Plugin](../../woocommerce/siteready-eu-compliance/siteready-eu-compliance.php));
   2. Die gesetzliche `/01/*`-Seite auf einer isolierten, cookie- und analytics-freien EU-Subdomain (`dpp.ihr-shop.de` via BYOC CNAME) ausliefern;
-  3. Bestehende URLs sofort mit dem kostenlosen MIT-CLI prüfen:
+  3. Bestehende URLs sofort mit dem kostenlosen MIT-CLI direkt aus GitHub prüfen (oder in CI per [GitHub Marketplace Action](https://github.com/marketplace/actions/siteready-ai-llms-txt-v2-1-wcag-2-2-aa-eu-battery-dpp-audit) `f-tiger/siteready-ai@v1`):
      ```bash
-     npx @siteready/eu-battery-dpp scan-cookies https://dpp.ihr-shop.de/01/04006381333931/21/BAT2027DE01
+     git clone --depth 1 https://github.com/f-tiger/siteready-ai.git && cd siteready-ai && pnpm install && pnpm build
+     node packages/eu-battery-dpp/dist/cli.js scan-cookies https://dpp.ihr-shop.de/01/04006381333931/21/BAT2027DE01
      ```
 
 ### 4. § 14 BFSG (Barrierefreiheitsstärkungsgesetz): Native DOM-Fixes statt riskanter JS-Overlays

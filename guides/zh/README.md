@@ -22,9 +22,10 @@
 - **正确架构**：
   1. 在 Shopify / WooCommerce 商品页仅安装本仓库提供的**零 Cookie 前端挂件**（[`shopify/sections/eu-battery-dpp-block.liquid`](../../shopify/sections/eu-battery-dpp-block.liquid) / [`woocommerce/siteready-eu-compliance/`](../../woocommerce/siteready-eu-compliance/siteready-eu-compliance.php)）；
   2. 将挂件和实体二维码统一指向**物理隔离的零 Cookie、零 GA4、零外部字体的西欧边缘端点**（例如通过客户自有子域 `dpp.yourbrand.eu` BYOC CNAME）；
-  3. 用免费 MIT CLI 一秒自查线上护照页是否泄密 Cookie：
+  3. 从开源仓库直跑免费 MIT CLI 一秒自查线上护照页是否泄密 Cookie（零 npm 安装依赖，亦可在 CI 使用 [GitHub Marketplace Action](https://github.com/marketplace/actions/siteready-ai-llms-txt-v2-1-wcag-2-2-aa-eu-battery-dpp-audit) `f-tiger/siteready-ai@v1`）：
      ```bash
-     npx @siteready/eu-battery-dpp scan-cookies https://dpp.yourbrand.eu/01/04006381333931/21/BAT2027DE01
+     git clone --depth 1 https://github.com/f-tiger/siteready-ai.git && cd siteready-ai && pnpm install && pnpm build
+     node packages/eu-battery-dpp/dist/cli.js scan-cookies https://dpp.yourbrand.eu/01/04006381333931/21/BAT2027DE01
      ```
 
 ### 坑 4：为应对德国 § 14 BFSG 无障碍警告信（Abmahnung）而安装第三方 JS 无障碍悬浮窗
@@ -36,9 +37,9 @@
 ## 实验室碳足迹 / 再生钴报告还没出，春节前怎么锁版印箱？
 
 **严禁伪造碳足迹或再生材料百分比！** 正确的合规工程路径是：
-1. 先用本仓库挂件 + `npx @siteready/eu-battery-dpp check-gtin` 校验 GTIN-14 Modulo-10 并生成一页中英双语审批单：
+1. 先用本仓库挂件 + GitHub 开源 CLI 校验 GTIN-14 Modulo-10 并生成一页中英双语审批单：
    ```bash
-   npx @siteready/eu-battery-dpp approval-sheet --brand "你的品牌" --gtin 4006381333931 --category LMT_EBIKE --kwh 0.72
+   node packages/eu-battery-dpp/dist/cli.js approval-sheet --brand "你的品牌" --gtin 4006381333931 --category LMT_EBIKE --kwh 0.72
    ```
 2. 通过 [SiteReady AI EU Battery DPP (`$79` 印前锁码)](https://siteready.agiscorecard.com/eu-battery?utm_source=github_oss&utm_medium=oss&utm_campaign=zh_guide) 先锁定永久 GS1 路由并交付印厂纯黑 K100 EPS/PDF 矢量文件；尚未拿到实验室报告的碳足迹/再生钴字段诚实保留 `null` + `missing_reason`，节后拿到报告再一键补录发布（`$79` 100% 抵扣 `$420/$1,420` 年度托管，且支持随时导出独立 Cloudflare Worker `.zip` 自托管 Escape Hatch，零厂商锁定）。
 

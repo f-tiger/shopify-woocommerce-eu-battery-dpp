@@ -11,9 +11,10 @@ Built for Shopify & WooCommerce D2C hardware brands and EU importers preparing f
 2. **RGB 4-Color Black QR Smudging on Cartons & Nameplates**:
    - Standard web PNG/SVG QR generators output RGB black, which print shops separate into 4-color composite CMYK black that smudges on corrugated cardboard and fails barcode scanners. Always print pure-black **CMYK K100 (`0 0 0 1 setcmykcolor`)** vector EPS/PDF at `>= 12 mm` with a 4-module quiet zone.
 3. **Cookie & Analytics Leaks on Statutory `/01/*` Passport Routes (EU TDDDG § 25)**:
-   - Serving `/01/{gtin14}/21/{serial}` from a regular Shopify or WordPress theme leaks `_shopify_s`, `_ga`, and ad pixels. Keep the storefront block on your shop ([Shopify Liquid](../../shopify/sections/eu-battery-dpp-block.liquid) / [WooCommerce Plugin](../../woocommerce/siteready-eu-compliance/siteready-eu-compliance.php)) and point passport links to an isolated zero-cookie EU endpoint. Verify live endpoints with:
+   - Serving `/01/{gtin14}/21/{serial}` from a regular Shopify or WordPress theme leaks `_shopify_s`, `_ga`, and ad pixels. Keep the storefront block on your shop ([Shopify Liquid](../../shopify/sections/eu-battery-dpp-block.liquid) / [WooCommerce Plugin](../../woocommerce/siteready-eu-compliance/siteready-eu-compliance.php)) and point passport links to an isolated zero-cookie EU endpoint. Verify live endpoints directly from GitHub source (or via [GitHub Marketplace Action](https://github.com/marketplace/actions/siteready-ai-llms-txt-v2-1-wcag-2-2-aa-eu-battery-dpp-audit) `f-tiger/siteready-ai@v1`):
      ```bash
-     npx @siteready/eu-battery-dpp scan-cookies https://dpp.your-store.example/01/04006381333931/21/BAT2027DE01
+     git clone --depth 1 https://github.com/f-tiger/siteready-ai.git && cd siteready-ai && pnpm install && pnpm build
+     node packages/eu-battery-dpp/dist/cli.js scan-cookies https://dpp.your-store.example/01/04006381333931/21/BAT2027DE01
      ```
 4. **Native DOM Accessibility vs Risky JS Overlays (German § 14 BFSG / EAA)**:
    - Third-party JS accessibility overlays fail structural WCAG 2.2 AA audits and introduce supply-chain risk. Ship native semantic markup (`>=4.5:1` contrast, `44px` touch targets, `:focus-visible`, explicit `<label>`/`alt`, `<main>` landmark) plus a statutory § 14 BFSG statement link.

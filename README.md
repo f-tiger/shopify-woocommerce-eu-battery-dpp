@@ -27,16 +27,23 @@ The first **MIT-licensed, zero-cookie, zero-OAuth** storefront kit for **SMB & M
 1. Zip [`woocommerce/siteready-eu-compliance/`](./woocommerce/siteready-eu-compliance/) (or run `pnpm build && pnpm generate:templates`) and upload in **WordPress Admin → Plugins → Add New → Upload Plugin**.
 2. Optional per-SKU URL: set custom field `_siteready_dpp_url` on each battery product.
 
-## Verify Your Passport Route & GTIN-14 Locally (MIT CLI)
+## Verify Your Passport Route & GTIN-14 (Zero npm Required)
 
-Pair this storefront block with the open-source [`@siteready/eu-battery-dpp`](https://github.com/f-tiger/siteready-ai) CLI:
+Pair this storefront block with [SiteReady AI (`f-tiger/siteready-ai`)](https://github.com/f-tiger/siteready-ai):
+
+- **GitHub Marketplace Action (`<2s`)**: Add [`uses: f-tiger/siteready-ai@v1`](https://github.com/marketplace/actions/siteready-ai-llms-txt-v2-1-wcag-2-2-aa-eu-battery-dpp-audit) with `dpp_gtin` and `dpp_serial` in CI.
+- **Official MCP Registry (`io.github.f-tiger/siteready-ai@1.1.4`)**: `claude mcp add --transport http siteready https://siteready.agiscorecard.com/api/mcp` or install [`siteready-mcp-1.1.4.mcpb`](https://github.com/f-tiger/siteready-ai/releases/download/v1.1.4/siteready-mcp-1.1.4.mcpb).
+- **Local CLI (from GitHub source)**:
 
 ```bash
+git clone --depth 1 https://github.com/f-tiger/siteready-ai.git
+cd siteready-ai && pnpm install && pnpm build
+
 # Validate GTIN-14 Modulo-10 & LMT / >2kWh Art. 77 applicability
-npx @siteready/eu-battery-dpp check-gtin 4006381333931 --serial BAT2027DE01 --category LMT_EBIKE
+node packages/eu-battery-dpp/dist/cli.js check-gtin 4006381333931 --serial BAT2027DE01 --category LMT_EBIKE
 
 # Scan your live /01/* passport route for illegal Set-Cookie / GA4 / Shopify pixels (TDDDG § 25)
-npx @siteready/eu-battery-dpp scan-cookies https://dpp.your-store.example/01/04006381333931/21/BAT2027DE01
+node packages/eu-battery-dpp/dist/cli.js scan-cookies https://dpp.your-store.example/01/04006381333931/21/BAT2027DE01
 ```
 
 ## Need the Zero-Cookie `/01/*` EU Backend & CMYK K100 Print Vectors?
