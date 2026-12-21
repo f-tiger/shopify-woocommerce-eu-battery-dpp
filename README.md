@@ -52,4 +52,14 @@ A storefront block only renders the front-end compliance links. Your QR codes an
 
 - **Pre-Shipment CMYK K100 Lock (`$79`, 100% credited toward annual `$420`/`$1,420`)**: Lock GTIN-14 routing before factory carton printing, keep pending lab carbon footprint/recycled shares honestly `null` + `missing_reason`, and export a standalone Cloudflare Worker `.zip` Escape Hatch anytime -> [SiteReady AI EU Battery DPP](https://siteready.agiscorecard.com/eu-battery?utm_source=github_oss&utm_medium=oss&utm_campaign=shopify_woo_dpp_kit)
 
+## Also Selling on WooCommerce? Don't Miss Google AI Mode (`UCP`) & ChatGPT Shopping (`ACP`)
+
+In our December 2026 empirical scan of **273 reachable EU SMB & OSS sites** (`24` Negative-ICP enterprises excluded):
+
+- **`115 / 273` (`42.1%`)** served Shopify's native UCP boilerplate in `/llms.txt` — while **`93 / 273` (`34.1%`)** lacked `/llms.txt` completely.
+- **`0 / 273` (`0.0%`)** passed Nov 2026 `llms.txt` v2.1 (`Base URL:` + relative headings, no `## Optional`).
+- **`0 / 273` (`0.0%`)** exposed a live GS1 Digital Link DPP route; only **`22 / 273` (`8.1%`)** linked a BFSG accessibility statement (`4,134` automated DOM errors, `15.14` avg/site; **`3 / 3`** overlay-widget sites still failed WCAG DOM checks).
+
+Test your WooCommerce, Shopware, Magento, or custom storefront free in 10 seconds -> [WooCommerce AI Shopping Rescue](https://siteready.agiscorecard.com/woocommerce-ai-shopping-rescue?utm_source=github_oss&utm_medium=oss&utm_campaign=shopify_woo_dpp_kit) · [Live AI-Readiness Benchmarks](https://siteready.agiscorecard.com/benchmarks?utm_source=github_oss&utm_medium=oss&utm_campaign=shopify_woo_dpp_kit)
+
 > **Disclaimer**: Automated DOM checks cover ~35% of machine-testable WCAG 2.2 AA rules and are not legal advice. SiteReady AI operates strictly as a technical compliance compiler and edge mirror, NOT as the statutory 10-year EU Economic Operator under Regulation (EU) 2023/1542.
