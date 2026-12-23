@@ -31,8 +31,10 @@ The first **MIT-licensed, zero-cookie, zero-OAuth** storefront kit for **SMB & M
 
 Pair this storefront block with [SiteReady AI (`f-tiger/siteready-ai`)](https://github.com/f-tiger/siteready-ai):
 
-- **GitHub Marketplace Action (`<2s`)**: Add [`uses: f-tiger/siteready-ai@v1`](https://github.com/marketplace/actions/siteready-ai-llms-txt-v2-1-wcag-2-2-aa-eu-battery-dpp-audit) with `dpp_gtin` and `dpp_serial` in CI.
-- **Official MCP Registry (`io.github.f-tiger/siteready-ai@1.1.4`)**: `claude mcp add --transport http siteready https://siteready.agiscorecard.com/api/mcp` or install [`siteready-mcp-1.1.4.mcpb`](https://github.com/f-tiger/siteready-ai/releases/download/v1.1.4/siteready-mcp-1.1.4.mcpb).
+- **GitHub Marketplace Action (`<2s`)**: Add [`uses: f-tiger/siteready-ai@v1`](https://github.com/marketplace/actions/siteready-ai-llms-txt-v2-1-wcag-2-2-aa-eu-battery-dpp-audit) with `dpp_gtin`, `dpp_serial`, or batch `dpp_csv` in CI.
+- **Official MCP Registry (`io.github.f-tiger/siteready-ai@1.3.0`)**: `claude mcp add --transport http siteready https://siteready.agiscorecard.com/api/mcp` or install [`siteready-mcp-1.3.0.mcpb`](https://github.com/f-tiger/siteready-ai/releases/download/v1.3.0/siteready-mcp-1.3.0.mcpb).
+- **Zero-Install `n8n` Automation Templates**: [`woocommerce-ai-shopping-readiness-check.json`](https://github.com/f-tiger/siteready-ai/blob/main/templates/n8n/woocommerce-ai-shopping-readiness-check.json) · [`eu-battery-dpp-bom-validator.json`](https://github.com/f-tiger/siteready-ai/blob/main/templates/n8n/eu-battery-dpp-bom-validator.json) · [`competitor-llms-wcag-drift-monitor.json`](https://github.com/f-tiger/siteready-ai/blob/main/templates/n8n/competitor-llms-wcag-drift-monitor.json).
+- **Self-Serve Profound Alternative (`$9.90 / $29 / $99` & `$79 / $499 / $1,499` EU DPP)**: [`siteready.agiscorecard.com/vs/profound`](https://siteready.agiscorecard.com/vs/profound?utm_source=github_oss&utm_medium=oss&utm_campaign=shopify_woo_dpp_kit).
 - **Local CLI (from GitHub source)**:
 
 ```bash
