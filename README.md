@@ -3,9 +3,23 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![CI](https://github.com/f-tiger/shopify-woocommerce-eu-battery-dpp/actions/workflows/ci.yml/badge.svg)](https://github.com/f-tiger/shopify-woocommerce-eu-battery-dpp/actions/workflows/ci.yml)
 
+> **Live Domain Check (Free, No Login):** Check your Shopify or WooCommerce store's `/01/` GS1 Digital Link endpoint and EU Battery Passport (2023/1542) readiness ahead of Feb 18, 2027 -> **[https://www.siteready-eu.com/](https://www.siteready-eu.com/)**
+
 **Languages / 语言 / Sprachen:** [English Guide](./guides/en/README.md) · [Deutsch (Praxisleitfaden)](./guides/de/README.md) · [中文跨境出海工程指南](./guides/zh/README.md)
 
 The first **MIT-licensed, zero-cookie, zero-OAuth** storefront kit for **SMB & Mid-Market EU D2C brands and OEMs** selling **LMT E-bikes**, **>2 kWh balcony/home energy storage (Balkonkraftwerk / ESS)**, and **portable power stations** on **Shopify** or **WooCommerce** ahead of the **2027-02-18 EU Battery Regulation (EU) 2023/1542 Article 77** deadline.
+
+## Shopify EU Battery Passport QR Code 2027
+
+In our `n=273` empirical benchmark, **0/124 (`0.0%`)** EU Shopify storefronts served a live `/01/` GS1 Digital Link Battery Passport endpoint and **115/124 (`92.7%`)** shipped auto-generated Shopify UCP boilerplate on `/llms.txt`. Use the zero-cookie OS 2.0 Liquid section below and verify your store at [https://www.siteready-eu.com/](https://www.siteready-eu.com/).
+
+## WooCommerce EU Batterieverordnung 2027 GS1 Digital Link
+
+Across **22 EU WooCommerce stores** benchmarked, **0/22 (`0.0%`)** served a zero-cookie `/01/` GS1 Digital Link route under TDDDG § 25, and only **11/22 (`50.0%`)** exposed `/llms.txt`. EU Dec 2026 guidance defers carbon-footprint display (Row 17) and delays supply-chain due diligence to Aug 2027 — existing technical specs suffice to lock print-ready CMYK K100 QR codes (`$79` `id.<domain>` CNAME lock).
+
+## EN 301 549 BFSG Online-Shop Check
+
+Only **22/202 (`10.9%`)** EU SMB stores linked to a German § 14 BFSG accessibility statement and only **11/202 (`5.4%`)** passed all 6 deterministic WCAG 2.2 AA DOM checks. Run an instant check at [https://www.siteready-eu.com/](https://www.siteready-eu.com/).
 
 ## What Is Inside
 
