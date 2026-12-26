@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   StorefrontKitError,
@@ -56,5 +58,22 @@ describe("shopify-woocommerce-eu-battery-dpp storefront kit", () => {
         brandName: "EcoFlow",
       })
     ).toThrow(StorefrontKitError);
+  });
+
+  it("ships a formula-injection-safe Google Sheets =AI() 3,000-cell EU Battery supplier audit CSV template", () => {
+    const csvPath = resolve(
+      process.cwd(),
+      "templates/google-sheets/eu-battery-supplier-ai-audit-3000.csv"
+    );
+    const csv = readFileSync(csvPath, "utf8").trim();
+    const lines = csv.split(/\r?\n/);
+    expect(lines.length).toBe(4);
+    expect(lines[0]).toContain("prompt_text_for_google_sheets_ai_function");
+    for (const line of lines) {
+      for (const cell of line.split(",")) {
+        const unquoted = cell.replace(/^"/, "");
+        expect(/^[=+\-@]/.test(unquoted)).toBe(false);
+      }
+    }
   });
 });
