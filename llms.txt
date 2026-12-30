@@ -1,0 +1,11 @@
+# EU Battery Digital Product Passport (Regulation 2023/1542) GS1 Digital Link QR Compiler
+
+> Meet EU Regulation (EU) 2023/1542 & German BattDG QR requirements before locking pre-CNY carton artwork — isolated cookie-free /01/GTIN routes, CMYK K100 print vectors, and BYOC Cloudflare Worker self-custody.
+
+Base URL: https://f-tiger.github.io/shopify-woocommerce-eu-battery-dpp/
+
+## Core Diagnostics & Benchmarks
+- [Interactive Hub](./index.html): Compile Zero-Cookie GS1 Digital Link /01/GTIN Battery Passports for Shopify & WooCommerce
+- [Primary Live Tool](https://siteready.agiscorecard.com/eu-battery?utm_source=github_pages&utm_medium=dr85_microsite&utm_campaign=eu_battery_dpp)
+- [Secondary Benchmark / Guide](https://siteready.agiscorecard.com/?utm_source=github_pages&utm_medium=dr85_microsite)
+- [Open-Source Repository](https://github.com/f-tiger/shopify-woocommerce-eu-battery-dpp)
